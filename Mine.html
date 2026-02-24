@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Heart Belongs to You Aboorva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose: #e8274b;
+      --blush: #f7c5d0;
+      --deep: #120608;
+      --gold: #d4a04a;
+      --cream: #fdf4f5;
+    }
+
+    body {
+      background-color: var(--deep);
+      min-height: 100vh;
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Stars */
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute; border-radius: 50%; background: white;
+      animation: twinkle var(--dur) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle { to { opacity: var(--op); } }
+
+    /* Petals */
+    .petals-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .petal {
+      position: absolute; top: -40px;
+      animation: fall linear infinite; opacity: 0.8;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.9; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(-15px); opacity: 0; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 4rem 1.5rem; text-align: center;
+    }
+
+    .heart-big {
+      font-size: 5rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      display: block; margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 30px #e8274b99);
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%     { transform: scale(1.2); }
+      28%     { transform: scale(1); }
+      42%     { transform: scale(1.1); }
+      70%     { transform: scale(1); }
+    }
+
+    .main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      animation: fadeUp 1.2s ease both;
+      text-shadow: 0 0 50px #e8274b44;
+    }
+    .main-title em { color: var(--rose); font-style: italic; }
+
+    .subtitle {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--blush);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      animation: fadeUp 1.4s ease both;
+    }
+
+    /* Divider */
+    .divider {
+      margin: 2.5rem auto;
+      width: 180px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+    .divider::after {
+      content: '🌹';
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+      background: var(--deep); padding: 0 8px;
+    }
+
+    /* Poem card */
+    .poem-card {
+      background: linear-gradient(135deg, #2d0a1499, #1a0a0fcc);
+      border: 1px solid #e8274b2a;
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+      max-width: 620px; width: 100%;
+      box-shadow: 0 0 80px #e8274b1a, inset 0 0 40px #00000033;
+      animation: fadeUp 1.6s ease both;
+      position: relative; overflow: hidden;
+    }
+    .poem-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12rem; color: var(--rose);
+      opacity: 0.05;
+      position: absolute; top: -3rem; left: 0.5rem;
+      line-height: 1; pointer-events: none;
+    }
+
+    .stanza {
+      margin-bottom: 2.2rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .stanza:nth-child(1) { animation-delay: 0.9s; }
+    .stanza:nth-child(2) { animation-delay: 1.3s; }
+    .stanza:nth-child(3) { animation-delay: 1.7s; }
+    .stanza:nth-child(4) { animation-delay: 2.1s; }
+    .stanza:last-child   { margin-bottom: 0; }
+
+    .stanza p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      line-height: 2; color: var(--cream);
+      font-weight: 300; font-style: italic;
+    }
+    .stanza p.highlight {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2.7vw, 1.3rem);
+      margin-top: 0.3rem;
+    }
+
+    /* Signature */
+    .signature {
+      margin-top: 3rem;
+      color: var(--blush);
+      font-size: 0.85rem;
+      opacity: 0.55;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: fadeUp 2.8s ease both;
+    }
+    .signature strong { color: var(--rose); font-weight: 600; }
+
+    /* Button */
+    .reveal-btn {
+      margin-top: 2.5rem;
+      padding: 0.9rem 2.5rem;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--rose);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeUp 2.5s ease both;
+      position: relative; overflow: hidden; z-index: 0;
+    }
+    .reveal-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--rose);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease; z-index: -1;
+    }
+    .reveal-btn:hover { color: white; box-shadow: 0 0 25px #e8274b55; }
+    .reveal-btn:hover::before { transform: scaleX(1); }
+
+    /* Secret */
+    .secret {
+      display: none;
+      margin-top: 2rem;
+      padding: 1.8rem 2rem;
+      background: #e8274b0d;
+      border-left: 3px solid var(--rose);
+      border-radius: 0.5rem;
+      max-width: 620px; width: 100%;
+    }
+    .secret.show { display: block; animation: fadeUp 0.6s ease both; }
+    .secret p {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--cream);
+      font-size: 1.2rem;
+      line-height: 2;
+      font-style: italic;
+    }
+    .secret p strong { color: var(--rose); font-style: normal; font-size: 1.3rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .poem-card { padding: 2rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="petals-container" id="petals"></div>
+
+  <section class="hero">
+
+    <span class="heart-big">❤️</span>
+    <h1 class="main-title">You Are My <em>Everything Papa</em></h1>
+    <p class="subtitle">Written with love &nbsp;·&nbsp; Only for you</p>
+
+    <div class="divider"></div>
+
+    <div class="poem-card">
+
+      <div class="stanza">
+        <p>Even if a million stars filled the sky tonight,</p>
+        <p>my eyes would still search only for you —</p>
+        <p class="highlight">You are my sky, my light, my home. ✨</p>
+      </div>
+
+      <div class="stanza">
+        <p>When the rain falls, I think of your laughter,</p>
+        <p>when the sun rises, I reach for your warmth —</p>
+        <p class="highlight">Every moment of every day, my heart finds its way to you.</p>
+      </div>
+
+      <div class="stanza">
+        <p>There are feelings too deep for words to hold,</p>
+        <p>feelings that bloom every time I'm by your side —</p>
+        <p class="highlight">Calling it love feels too small for what you mean to me.</p>
+      </div>
+
+      <div class="stanza">
+        <p>Until the end of this world and beyond,</p>
+        <p>in every lifetime, in every breath —</p>
+        <p class="highlight">I will always choose you, my love. 🌹</p>
+      </div>
+
+    </div>
+
+    <button class="reveal-btn" onclick="showSecret()">💌 There's a secret for you...</button>
+
+    <div class="secret" id="secret">
+      <p>
+        Every day I see you, it feels brand new.<br/>
+        Your smile is the reason I wake up happy.<br/><br/>
+        <strong>I love you more than words could ever say. ❤️</strong>
+      </p>
+    </div>
+
+    <p class="signature">Yours forever &nbsp;·&nbsp; <strong>Your love</strong> &nbsp;·&nbsp; Always & only yours</p>
+
+  </section>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 130; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${(Math.random()*3+2).toFixed(1)}s;--op:${(Math.random()*0.7+0.2).toFixed(2)};animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+      starsEl.appendChild(s);
+    }
+
+    // Petals
+    const petalsEl = document.getElementById('petals');
+    const emojis = ['🌸', '🌺', '❤️', '🌹', '✨', '💕', '💖'];
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.cssText = `left:${Math.random()*100}%;font-size:${(Math.random()*1.2+0.9).toFixed(1)}rem;animation-duration:${(Math.random()*8+7).toFixed(1)}s;animation-delay:${(Math.random()*9).toFixed(1)}s;`;
+      petalsEl.appendChild(p);
+    }
+
+    // Secret reveal
+    function showSecret() {
+      const s = document.getElementById('secret');
+      s.classList.toggle('show');
+      document.querySelector('.reveal-btn').textContent = s.classList.contains('show')
+        ? '🫶 Read this with love...'
+        : '💌 There\'s a secret for you...';
+    }
+  </script>
+</body>
+</html>
